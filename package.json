@@ -1,0 +1,80 @@
+{
+  "name": "almostnode-vscode-web-extension",
+  "displayName": "Almostnode Web Runner",
+  "description": "Run Node.js scripts in Visual Studio Code for the Web with almostnode.",
+  "version": "0.0.1",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:almostnodeWeb.runActiveFile",
+    "onCommand:almostnodeWeb.runActiveFileWithInstall"
+  ],
+  "browser": "./dist/web/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "almostnodeWeb.runActiveFile",
+        "title": "Almostnode: Run Active File"
+      },
+      {
+        "command": "almostnodeWeb.runActiveFileWithInstall",
+        "title": "Almostnode: Run Active File (Install Dependencies)"
+      }
+    ],
+    "configuration": {
+      "title": "Almostnode Web Runner",
+      "properties": {
+        "almostnodeWeb.maxFileSizeKB": {
+          "type": "number",
+          "default": 512,
+          "minimum": 1,
+          "description": "Maximum file size copied into almostnode virtual file system."
+        },
+        "almostnodeWeb.maxWorkspaceFiles": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 10,
+          "description": "Maximum number of workspace files copied into almostnode virtual file system."
+        },
+        "almostnodeWeb.excludeDirectories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".git",
+            "node_modules",
+            ".vscode",
+            "dist",
+            "build",
+            ".next",
+            ".turbo",
+            ".cache"
+          ],
+          "description": "Workspace directory names skipped while syncing files to almostnode."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "vscode:prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "almostnode": "^0.2.14"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.95.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3"
+  }
+}
